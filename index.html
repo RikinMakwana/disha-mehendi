@@ -103,6 +103,40 @@
         </div>
     </section>
 
+    <!-- Mehendi Classes Section -->
+    <section id="classes" class="classes" style="background-color: var(--blush-pink);">
+        <div class="section-header">
+            <p>Certified Training</p>
+            <h2>Professional Mehendi Classes</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <i data-lucide="monitor"></i>
+                <h3>Online Mode</h3>
+                <p>Learn from the comfort of your home with high-quality video sessions and live feedback.</p>
+            </div>
+            <div class="service-card">
+                <i data-lucide="map-pin"></i>
+                <h3>Offline Mode</h3>
+                <p>Hands-on practical training at our studio for more personalized attention and guidance.</p>
+            </div>
+            <div class="service-card">
+                <i data-lucide="calendar"></i>
+                <h3>45 Days Course</h3>
+                <p>Comprehensive curriculum covering everything from basics to advanced bridal patterns.</p>
+            </div>
+            <div class="service-card">
+                <i data-lucide="award"></i>
+                <h3>Certification</h3>
+                <p>Get a professional certificate upon completion to kickstart your mehendi business.</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+            <p style="font-size: 1.1rem; color: var(--text-color); max-width: 800px; margin: 0 auto 30px;">Our step-by-step training ensures you master mehendi art, whether you're a beginner or looking to advance your skills. We focus on design composition, symmetry, and natural henna preparation.</p>
+            <a href="#booking" class="btn btn-primary">Enrol Now</a>
+        </div>
+    </section>
+
     <!-- Gallery Section -->
     <section id="gallery" class="gallery">
         <div class="section-header">
@@ -224,6 +258,18 @@
                         <input type="text" id="eName" placeholder="Enter your name" required>
                     </div>
                     <div class="form-group">
+                        <label for="ePhone">Phone Number</label>
+                        <input type="tel" id="ePhone" placeholder="Your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eMode">Select Mode</label>
+                        <select id="eMode" required>
+                            <option value="">Select Mode</option>
+                            <option value="Online">Online Classes</option>
+                            <option value="Offline">Offline Classes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
                         <label for="eLevel">Interested In</label>
                         <select id="eLevel" required>
                             <option value="">Select Course Level</option>
@@ -233,8 +279,8 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="eMessage">Your Message</label>
-                        <textarea id="eMessage" rows="8" placeholder="Tell us about your interest in mehendi art"></textarea>
+                        <label for="eMessage">Background / Goals</label>
+                        <textarea id="eMessage" rows="5" placeholder="Tell us about your interest in mehendi art"></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary" style="width: 100%;">Join Classes</button>
                 </form>

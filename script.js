@@ -35,20 +35,21 @@ if (studentForm) {
         e.preventDefault();
         
         const name = document.getElementById('eName')?.value.trim() || "";
+        const mode = document.getElementById('eMode')?.value || "";
         const level = document.getElementById('eLevel')?.value || "";
         const message = document.getElementById('eMessage')?.value.trim() || "";
         
-        // Validate required fields (Name and Level)
-        if (!name || !level) {
-            alert("Please fill in the required fields (Name and Course Level).");
+        // Validate required fields (Name, Level, Mode)
+        if (!name || !level || !mode) {
+            alert("Please fill in the required fields (Name, Mode and Course Level).");
             return;
         }
 
         // Show alert as requested
         alert("Redirecting to WhatsApp...");
 
-        // Message format: "Hello, I am [Name]. I want to join mehendi classes. Level: [Level]. Message: [Message]"
-        const text = `Hello, I am ${name}. I want to join mehendi classes. Level: ${level}. Message: ${message}`;
+        // Message format: "Hello, I am [Name]. I want to join mehendi classes. Mode: [Mode]. Level: [Level]. Message: [Message]"
+        const text = `Hello, I am ${name}. I want to join mehendi classes. Mode: ${mode}. Level: ${level}. Message: ${message}`;
         const encodedText = encodeURIComponent(text);
         
         // Open WhatsApp in a new tab
