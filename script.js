@@ -3,60 +3,58 @@ const WHATSAPP_NUMBER = "8320627296";
 
 // --- Form Submissions ---
 
-function handleBooking(formId, messageGenerator) {
-    const form = document.getElementById(formId);
-    if (!form) return;
-
-    form.addEventListener('submit', function(e) {
+// Service Booking Form
+const serviceForm = document.getElementById('serviceForm');
+if (serviceForm) {
+    serviceForm.addEventListener('submit', function(e) {
         e.preventDefault();
         
-        // Simple Validation Check
-        if (!form.checkValidity()) {
-            form.reportValidity();
+        const name = document.getElementById('sName')?.value || "";
+        const phone = document.getElementById('sPhone')?.value || "";
+        const type = document.getElementById('sType')?.value || "";
+        const date = document.getElementById('sDate')?.value || "";
+        const message = document.getElementById('sMessage')?.value || "";
+        
+        if (!name || !type) {
+            alert("Please fill in the required fields (Name and Service Type).");
             return;
         }
 
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalText = submitBtn.innerText;
+        const text = `Hello, my name is ${name}. I want to book ${type} for ${date}. Contact: ${phone}. Message: ${message}`;
+        const encodedText = encodeURIComponent(text);
         
-        // Premium Feedback
-        submitBtn.innerText = "Redirecting to WhatsApp...";
-        submitBtn.disabled = true;
-
-        setTimeout(() => {
-            const formData = new FormData(form);
-            const data = Object.fromEntries(formData.entries());
-            
-            // Handle select and other fields if needed
-            // For simplicity, we assume IDs match or use generator
-            const text = messageGenerator();
-            const encodedText = encodeURIComponent(text);
-            
-            window.open(`https://wa.me/91${WHATSAPP_NUMBER}?text=${encodedText}`, '_blank');
-            
-            // Reset button
-            submitBtn.innerText = originalText;
-            submitBtn.disabled = false;
-        }, 800);
+        alert("Redirecting to WhatsApp...");
+        window.open(`https://wa.me/91${WHATSAPP_NUMBER}?text=${encodedText}`, '_blank');
     });
 }
 
-// Service Booking
-handleBooking('serviceForm', () => {
-    const name = document.getElementById('sName').value;
-    const type = document.getElementById('sType').value;
-    const date = document.getElementById('sDate').value;
-    const message = document.getElementById('sMessage').value;
-    return `Hello, my name is ${name}. I want to book ${type} for ${date}. Message: ${message}`;
-});
+// Student Enquiry Form
+const studentForm = document.getElementById('studentForm');
+if (studentForm) {
+    studentForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('eName')?.value.trim() || "";
+        const level = document.getElementById('eLevel')?.value || "";
+        const message = document.getElementById('eMessage')?.value.trim() || "";
+        
+        // Validate required fields (Name and Level)
+        if (!name || !level) {
+            alert("Please fill in the required fields (Name and Course Level).");
+            return;
+        }
 
-// Student Enquiry
-handleBooking('studentForm', () => {
-    const name = document.getElementById('eName').value;
-    const level = document.getElementById('eLevel').value;
-    const message = document.getElementById('eMessage').value;
-    return `Hello, I am ${name}. I'm interested in joining the ${level} Mehendi classes. Message: ${message}`;
-});
+        // Show alert as requested
+        alert("Redirecting to WhatsApp...");
+
+        // Message format: "Hello, I am [Name]. I want to join mehendi classes. Level: [Level]. Message: [Message]"
+        const text = `Hello, I am ${name}. I want to join mehendi classes. Level: ${level}. Message: ${message}`;
+        const encodedText = encodeURIComponent(text);
+        
+        // Open WhatsApp in a new tab
+        window.open(`https://wa.me/91${WHATSAPP_NUMBER}?text=${encodedText}`, '_blank');
+    });
+}
 
 // --- Lightbox Functionality ---
 
